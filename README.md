@@ -15,6 +15,16 @@
 
 ---
 
+## Built With This Toolkit
+
+<p align="center">
+  <img src="images/prototype.png" alt="Rodent Defense — a tower defense game built using Claude Unity Game Studio" width="720">
+  <br/>
+  <em>Rodent Defense — a tower defense prototype built entirely using this toolkit and Claude Code.</em>
+</p>
+
+---
+
 ## What Is This?
 
 Building a game solo with AI is powerful, but a single chat has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking *"does this actually fit the game's vision?"*
@@ -106,9 +116,13 @@ Before starting, you need:
    ```
    You'll need an Anthropic API key or a Claude Pro/Max subscription.
 
-2. **Unity** — Version 6.0+ recommended (6.3 LTS ideal)
-   - Download from [Unity Hub](https://unity.com/download)
-   - The toolkit works with Unity 2022+ but skills target Unity 6.3 LTS APIs
+2. **Unity** — You **must** install Unity to build and run your game. This toolkit helps Claude Code write Unity code for you, but the actual game runs in the Unity Editor.
+   1. Download and install [Unity Hub](https://unity.com/download) (free — works on Windows, macOS, and Linux)
+   2. Create a free [Unity account](https://id.unity.com/) if you don't have one (Personal license is free)
+   3. In Unity Hub, click **Installs > Install Editor** and install **Unity 6.3 LTS** (recommended) or any Unity 6.x version
+   4. When creating a new project, choose a template (e.g., **3D Core** or **2D Core**) and save it inside your game workspace folder
+
+   The toolkit works with Unity 2022+ but the knowledge skills target Unity 6.3 LTS APIs specifically. If you use an older version, some API references may differ.
 
 3. **Git** — For version control
    ```bash
