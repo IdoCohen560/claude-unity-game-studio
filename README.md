@@ -1,17 +1,16 @@
-<p align="center">
-  <h1 align="center">Claude Unity Game Studio</h1>
-  <p align="center">
-    Turn Claude Code into a complete Unity game development studio.<br/>
-    49 AI agents. 120+ skills. One coordinated team that builds games with you.
-  </p>
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="game-studios-template/.claude/agents"><img src="https://img.shields.io/badge/agents-49-blueviolet" alt="49 Agents"></a>
-  <a href="#skills-overview"><img src="https://img.shields.io/badge/skills-120+-green" alt="120+ Skills"></a>
-  <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
-</p>
+# Claude Unity Game Studio
+
+**Turns a single Claude Code session into a coordinated Unity game studio** — 49 specialized AI agents in a director → lead → specialist hierarchy, 120+ skills, and quality gates, so your AI has structure instead of writing spaghetti in one long chat.
+
+[![License](https://img.shields.io/badge/license-MIT-3da638?style=flat-square)](LICENSE)
+[![Agents](https://img.shields.io/badge/agents-49-8b5cf6?style=flat-square)](game-studios-template/.claude/agents)
+[![Skills](https://img.shields.io/badge/skills-120+-2ea44f?style=flat-square)](#skills-overview)
+[![Unity](https://img.shields.io/badge/Unity-6.3_LTS-000000?style=flat-square&logo=unity&logoColor=white)](https://unity.com/)
+[![Claude Code](https://img.shields.io/badge/built_for-Claude_Code-6C3EF5?style=flat-square)](https://docs.anthropic.com/en/docs/claude-code)
+
+</div>
 
 ---
 
