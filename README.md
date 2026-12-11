@@ -159,6 +159,12 @@ claude
 #    Type: /start
 ```
 
+<p align="center">
+  <img src="docs/media/setup-demo.gif" alt="Running setup.sh in a new workspace, then listing the 49 installed agents and 12 hooks" width="760">
+  <br/>
+  <em>Real recording of Option A: <code>setup.sh</code> scaffolds the workspace and installs the agents, skills, and hooks.</em>
+</p>
+
 ### Option B: Copy Into Existing Project
 
 ```bash
@@ -312,10 +318,11 @@ Agents are organized into three tiers, matching how real game studios operate:
 
 ```
 Tier 1 — Directors (Opus model — strategic decisions)
-  creative-director    technical-director    producer    art-director
+  creative-director    technical-director    producer
 
 Tier 2 — Department Leads (Sonnet model — domain ownership)
-  game-designer        lead-programmer       audio-director
+  art-director         game-designer         lead-programmer
+  audio-director
   narrative-director   qa-lead               release-manager
   localization-lead    ux-designer
 
@@ -332,6 +339,8 @@ Tier 3 — Specialists (Sonnet/Haiku model — hands-on work)
   unity-ui-specialist       unity-dots-specialist
   unity-addressables-specialist
 ```
+
+The roster above is a subset. The 49 agents also include 11 Godot and Unreal specialists carried over from the upstream Game Studios template; they stay idle in a Unity project.
 
 **Key principle**: Directors never write code. Specialists never make vision decisions. Leads bridge the two. This separation prevents the AI from making unilateral decisions that cross domain boundaries.
 
