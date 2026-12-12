@@ -35,7 +35,9 @@ fi
 
 # Copy the game studios template (core infrastructure)
 echo "[1/5] Copying studio template (agents, skills, hooks, rules)..."
-cp -r "$SCRIPT_DIR/game-studios-template/.claude" "$WORKSPACE/.claude" 2>/dev/null || true
+mkdir -p "$WORKSPACE/.claude/commands"
+# "/." copies the contents, so a re-run does not nest .claude/.claude
+cp -r "$SCRIPT_DIR/game-studios-template/.claude/." "$WORKSPACE/.claude/"
 cp "$SCRIPT_DIR/game-studios-template/CLAUDE.md" "$WORKSPACE/CLAUDE.md"
 cp "$SCRIPT_DIR/game-studios-template/.gitignore" "$WORKSPACE/.gitignore" 2>/dev/null || true
 

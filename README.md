@@ -152,8 +152,10 @@ bash ../claude-unity-game-studio/setup.sh
 # 4. Create your Unity project inside the workspace
 #    Open Unity Hub -> New Project -> save as MyGame/MyGameUnity/
 
-# 5. Open Claude Code in your workspace
-claude
+# 5. Open Claude Code in your workspace with the Unity plugins
+#    (setup.sh prints this command with absolute paths)
+claude --plugin-dir ../claude-unity-game-studio/unity-knowledge-skills \
+       --plugin-dir ../claude-unity-game-studio/unity-middleware-skills
 
 # 6. Start the guided onboarding
 #    Type: /start
@@ -175,14 +177,12 @@ git clone https://github.com/IdoCohen560/claude-unity-game-studio.git
 cp -r claude-unity-game-studio/game-studios-template/.claude/ ./your-project/.claude/
 cp claude-unity-game-studio/game-studios-template/CLAUDE.md ./your-project/CLAUDE.md
 
-# 3. Add Unity knowledge plugins
-claude --plugin-dir claude-unity-game-studio/unity-knowledge-skills
-claude --plugin-dir claude-unity-game-studio/unity-middleware-skills
+# 3. Open Claude Code in your project with the Unity knowledge plugins
+cd your-project
+claude --plugin-dir ../claude-unity-game-studio/unity-knowledge-skills \
+       --plugin-dir ../claude-unity-game-studio/unity-middleware-skills
 
-# 4. Open Claude Code in your project
-cd your-project && claude
-
-# 5. Run the adoption workflow
+# 4. Run the adoption workflow
 #    Type: /adopt
 ```
 
