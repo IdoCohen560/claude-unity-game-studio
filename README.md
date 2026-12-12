@@ -69,7 +69,7 @@ This toolkit combines five specialized components into one cohesive system:
 | **Unity AI Workflow** | Simplified workflow commands with game-feel-first philosophy | 9 commands, 13 skills |
 | **Unity MCP** | Real-time bridge between Claude Code and Unity Editor | MCP server + C# plugin |
 
-**Total: 49 agents, 120+ skills, 12 hooks, 11 coding rules, 39 document templates.**
+**Total: 49 agents, 120+ skills, 12 hooks, 11 coding rules, 38 document templates.**
 
 ---
 
@@ -174,7 +174,8 @@ claude --plugin-dir ../claude-unity-game-studio/unity-knowledge-skills \
 git clone https://github.com/IdoCohen560/claude-unity-game-studio.git
 
 # 2. Copy the toolkit into your project root
-cp -r claude-unity-game-studio/game-studios-template/.claude/ ./your-project/.claude/
+mkdir -p ./your-project/.claude
+cp -r claude-unity-game-studio/game-studios-template/.claude/. ./your-project/.claude/
 cp claude-unity-game-studio/game-studios-template/CLAUDE.md ./your-project/CLAUDE.md
 
 # 3. Open Claude Code in your project with the Unity knowledge plugins
@@ -231,7 +232,7 @@ AI:    /brainstorm
 
        >>> After 10-15 minutes of conversation <<<
 
-AI:    Here's your game concept. May I write this to design/game-concept.md?
+AI:    Here's your game concept. May I write this to design/gdd/game-concept.md?
        - Title: "Ember Hollow"
        - Genre: Action-roguelike
        - Core Fantasy: "Master elemental combinations to survive"
@@ -268,7 +269,7 @@ You:   /create-architecture
 AI:    [Reads all GDDs, proposes architecture decisions]
        [Creates ADRs for: state management, event bus, DI approach, etc.]
 
-You:   /gate-check concept
+You:   /gate-check systems-design
 AI:    [4 directors review in parallel]
        Creative Director: READY — pillars are strong
        Technical Director: CONCERNS — one API needs verification
@@ -287,13 +288,13 @@ AI:    [Breaks architecture into 5 epics]
 You:   /create-stories combat-epic
 AI:    [Breaks combat epic into 12 stories with acceptance criteria]
 
-You:   /dev-story stories/combat-01-hitbox-detection.md
+You:   /dev-story production/epics/combat/story-001-hitbox-detection.md
 AI:    [Spawns gameplay-programmer agent]
        [Agent reads story, GDD, ADRs, control manifest]
        [Implements with tests, asks before every file write]
        [Reports: COMPLETE with 4/4 acceptance criteria met]
 
-You:   /story-done stories/combat-01-hitbox-detection.md
+You:   /story-done production/epics/combat/story-001-hitbox-detection.md
 AI:    [Validates all criteria, records completion, surfaces next story]
 ```
 
@@ -340,7 +341,7 @@ Tier 3 — Specialists (Sonnet/Haiku model — hands-on work)
   unity-addressables-specialist
 ```
 
-The roster above is a subset. The 49 agents also include 11 Godot and Unreal specialists carried over from the upstream Game Studios template; they stay idle in a Unity project.
+The roster above is a subset. The 49 agents also include 10 Godot and Unreal specialists carried over from the upstream Game Studios template; they stay idle in a Unity project.
 
 **Key principle**: Directors never write code. Specialists never make vision decisions. Leads bridge the two. This separation prevents the AI from making unilateral decisions that cross domain boundaries.
 
@@ -357,7 +358,7 @@ The roster above is a subset. The 49 agents also include 11 Godot and Unreal spe
 | **Architecture** | 5 | `/create-architecture`, `/architecture-decision`, `/architecture-review` |
 | **Sprint Management** | 8 | `/create-epics`, `/create-stories`, `/sprint-plan`, `/sprint-status` |
 | **Implementation** | 6 | `/dev-story`, `/story-done`, `/code-review`, `/prototype` |
-| **Team Orchestration** | 8 | `/team-combat`, `/team-ui`, `/team-narrative`, `/team-audio`, `/team-polish` |
+| **Team Orchestration** | 9 | `/team-combat`, `/team-ui`, `/team-narrative`, `/team-audio`, `/team-polish` |
 | **QA & Testing** | 10 | `/qa-plan`, `/smoke-check`, `/test-setup`, `/regression-suite` |
 | **Release** | 6 | `/gate-check`, `/release-checklist`, `/launch-checklist`, `/day-one-patch` |
 | **Utilities** | 15 | `/bug-report`, `/tech-debt`, `/scope-check`, `/balance-check` |
@@ -377,18 +378,19 @@ The roster above is a subset. The 49 agents also include 11 Godot and Unreal spe
 | **Networking** | `unity-multiplayer` |
 | **Advanced** | `unity-ecs-dots`, `unity-async-patterns`, `unity-procedural-gen` |
 | **Tools** | `unity-editor-tools`, `unity-testing`, `unity-performance`, `unity-platforms` |
+| **More** | `unity-2d`, `unity-ai-navigation`, `unity-scene-assets`, `unity-packages-services`, `unity-xr` |
 | **Design Translation** | `unity-game-loop`, `unity-npc-behavior`, `unity-level-design`, `unity-save-system` |
 
 ### Middleware Skills (21) — from Middleware Plugin
 
 | Skills |
 |--------|
-| `unity-addressables`, `unity-behavior-designer`, `unity-cinemachine`, `unity-flowcanvas` |
-| `unity-gameplay-ability-system`, `unity-memorypack`, `unity-navmesh`, `unity-object-pooling` |
-| `unity-physics`, `unity-primetween`, `unity-profiling`, `unity-scriptable-objects` |
-| `unity-sentry`, `unity-state-machine`, `unity-test-framework`, `unity-ugui` |
-| `unity-unitask`, `unity-vcontainer`, `unity-wwise`, `unity-mobile-optimization` |
-| `unity-animation` |
+| `tools-unity-addressables`, `tools-unity-behavior-designer`, `tools-unity-cinemachine`, `tools-unity-flowcanvas` |
+| `tools-unity-gameplay-ability-system`, `tools-unity-memorypack`, `tools-unity-navmesh`, `tools-unity-object-pooling` |
+| `tools-unity-physics`, `tools-unity-primetween`, `tools-unity-profiling`, `tools-unity-scriptable-objects` |
+| `tools-unity-sentry`, `tools-unity-state-machine`, `tools-unity-test-framework`, `tools-unity-ugui` |
+| `tools-unity-unitask`, `tools-unity-vcontainer`, `tools-unity-wwise`, `eng-unity-mobile-optimization` |
+| `tools-unity-animation` |
 
 ### Workflow Commands (9) — from Unity AI Workflow
 
@@ -455,7 +457,7 @@ The most powerful feature. Every major decision passes through quality gates:
 
 ### How Gates Work
 
-1. You trigger a gate (e.g., `/gate-check concept`)
+1. You trigger a gate (e.g., `/gate-check systems-design`)
 2. Four directors review **in parallel**, each from their domain:
    - **Creative Director** — Does this fit the game's vision and pillars?
    - **Technical Director** — Is the architecture sound? Risks documented?
@@ -485,7 +487,7 @@ Concept  ->  Systems Design  ->  Architecture  ->  Pre-Production
    |              |                   |                  |
  /start      /map-systems    /create-architecture   /setup-engine
  /brainstorm /design-review  /architecture-decision  /test-setup
-                             /gate-check concept     /gate-check pre-prod
+                             /gate-check systems-design     /gate-check pre-production
                                                          |
                                                          v
 Production  ->  Polish  ->  Release
@@ -509,8 +511,10 @@ Each phase has a gate check. You can't skip ahead without addressing concerns.
 Use the complete Game Studios Template with all agents, gates, and workflows. Best for serious projects where quality matters.
 
 ```bash
-# Open your game workspace
-cd MyGame && claude
+# Open your game workspace with the Unity plugins
+cd MyGame
+claude --plugin-dir ../claude-unity-game-studio/unity-knowledge-skills \
+       --plugin-dir ../claude-unity-game-studio/unity-middleware-skills
 
 # Start with guided onboarding
 > /start
@@ -645,7 +649,7 @@ MyGame/                          <- Open THIS in Claude Code
 ### Release
 | Command | Description |
 |---------|-------------|
-| `/gate-check` | Phase transition gate (concept/pre-prod/prod/release) |
+| `/gate-check` | Phase transition gate (systems-design / technical-setup / pre-production / production / polish / release) |
 | `/release-checklist` | Pre-release validation checklist |
 | `/launch-checklist` | Complete launch readiness validation |
 | `/day-one-patch` | Emergency patch workflow for launch issues |
@@ -670,7 +674,7 @@ MyGame/                          <- Open THIS in Claude Code
 | `validate-skill-change` | After skill edit | Remind to run /skill-test |
 | `pre-compact` | Before compaction | Prep session state |
 | `post-compact` | After compaction | Remind to read active.md |
-| `notify` | Notifications | Windows toast / Discord alerts |
+| `notify` | Notifications | Windows toast notification |
 
 ---
 
